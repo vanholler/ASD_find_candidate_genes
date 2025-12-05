@@ -15,6 +15,10 @@
 
 ---
 
+## Быстрый старт
+
+**Важно:** Большие файлы данных (STRING database, gnomAD, GTEx) не включены в репозиторий из-за ограничений размера GitHub. Их необходимо скачать отдельно согласно инструкциям ниже.
+
 ## Требования к входным файлам
 
 ### Структура папок
@@ -39,6 +43,11 @@ inputFiles/
 |------|----------|----------|
 | `sfari_genes_2025.csv` | CSV-файл с данными SFARI Gene Database. Должен содержать колонки: `gene-symbol`, `gene-score`, `syndromic`, `number-of-reports`, `eagle` | [SFARI Gene](https://gene.sfari.org/) |
 
+**Как скачать:**
+1. Перейдите на https://gene.sfari.org/
+2. Скачайте полный список генов в формате CSV
+3. Сохраните файл как `sfari_genes_2025.csv` в папку `inputFiles/1step/`
+
 **Формат CSV:**
 - Первая строка — заголовки
 - Колонка `gene-score`: значения 1-3 (high confidence)
@@ -56,6 +65,16 @@ inputFiles/
 | `sfari_symbols_high_confidence.txt` | Список символов генов (результат Step 1) | Создаётся автоматически в Step 1 |
 | `9606.protein.aliases.v12.0.txt` | Маппинг идентификаторов белков на символы генов. Формат: табуляция, колонки: `protein_id`, `alias`, `source` | [STRING Database](https://string-db.org/) |
 | `9606.protein.links.detailed.v12.0.txt` | Файл связей между белками. Формат: пробелы, колонки: `protein1`, `protein2`, ..., `combined_score` | [STRING Database](https://string-db.org/) |
+
+**Как скачать:**
+1. Перейдите на https://string-db.org/cgi/download
+2. Выберите организм: **Homo sapiens (9606)**
+3. Скачайте файлы:
+   - **Protein aliases** → сохраните как `9606.protein.aliases.v12.0.txt`
+   - **Protein links (detailed)** → сохраните как `9606.protein.links.detailed.v12.0.txt`
+4. Поместите оба файла в папку `inputFiles/2step/`
+
+**Примечание:** Файл связей очень большой (~800 MB), скачивание может занять время.
 
 **Примечания:**
 - `9606` — код организма (Homo sapiens)
@@ -78,9 +97,24 @@ inputFiles/
 **Дополнительно:**
 - `inputFiles/2step/9606.protein.aliases.v12.0.txt` — используется для маппинга ENSG → символ гена (если доступен)
 
+**Как скачать:**
+
+**gnomAD:**
+1. Перейдите на https://gnomad.broadinstitute.org/downloads
+2. Найдите раздел "Constraint metrics"
+3. Скачайте файл с метриками ограничений (например, `gnomad.v4.1.constraint_metrics.tsv`)
+4. Сохраните в папку `inputFiles/3step/`
+
+**GTEx:**
+1. Перейдите на https://gtexportal.org/home/datasets
+2. Скачайте файл экспрессии генов (GCT формат)
+3. При необходимости конвертируйте в TSV или используйте как есть
+4. Сохраните в папку `inputFiles/3step/`
+
 **Примечания:**
 - Файлы gnomAD и GTEx опциональны — если их нет, фильтрация по соответствующим критериям пропускается
 - Версии файлов могут отличаться (v4.1, v10 и т.д.)
+- Эти файлы также могут быть большими (сотни MB)
 
 ---
 
