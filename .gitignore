@@ -1,0 +1,68 @@
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Visual Studio cache/options
+.vs/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# User-specific files
+*.rsps
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# .NET Core
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# NuGet Packages
+*.nupkg
+*.snupkg
+**/packages/*
+!**/packages/build/
+*.nuget.props
+*.nuget.targets
+
+# Input files (большие файлы данных)
+inputFiles/**/*.csv
+inputFiles/**/*.txt
+inputFiles/**/*.tsv
+inputFiles/**/*.json
+inputFiles/**/*.gct
+!inputFiles/.gitkeep
+
+# Output files (результаты работы)
+inputFiles/2step/*.csv
+inputFiles/2step/*.txt
+inputFiles/2step/*.json
+inputFiles/3step/*.csv
+inputFiles/3step/*.json
+inputFiles/3step/*.md
+inputFiles/4step-final/*.csv
+inputFiles/4step-final/*.json
+inputFiles/4step-final/*.md
+
+# Keep directory structure
+!inputFiles/1step/.gitkeep
+!inputFiles/2step/.gitkeep
+!inputFiles/3step/.gitkeep
+!inputFiles/4step-final/.gitkeep
+
