@@ -49,6 +49,16 @@ inputFiles/**/*.json
 inputFiles/**/*.gct
 !inputFiles/.gitkeep
 
+# Большие файлы данных (должны быть скачаны пользователем)
+datafiles/**/*.txt
+datafiles/**/*.txt.gz
+datafiles/**/*.csv
+!datafiles/.gitkeep
+
+# Старые папки с результатами
+candidateGens/
+result1/
+
 # Output files (результаты работы)
 inputFiles/2step/*.csv
 inputFiles/2step/*.txt
